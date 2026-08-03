@@ -23,11 +23,12 @@ import {
 
 const ProductList = () => {
   const [searchParams] = useSearchParams();
-  const type = searchParams.get("type");
+
+  const selectedCategory = searchParams.get("category");
 
   const [filters, setFilters] = useState({
     search: "",
-    category: "",
+    category: selectedCategory || "",
     minPrice: "",
     maxPrice: "",
     inStock: false,
@@ -117,22 +118,22 @@ const ProductList = () => {
       }
       if (filters.bestSeller) {
         filteredProducts = filteredProducts.filter(
-          (p) => p.bestSeller === true
+          (p) => p.bestSeller === true,
         );
       }
       if (filters.newArrival) {
         filteredProducts = filteredProducts.filter(
-          (p) => p.newArrival === true
+          (p) => p.newArrival === true,
         );
       }
       if (filters.minRating > 0) {
         filteredProducts = filteredProducts.filter(
-          (p) => (p.averageRating || 0) >= filters.minRating
+          (p) => (p.averageRating || 0) >= filters.minRating,
         );
       }
       if (filters.discount > 0) {
         filteredProducts = filteredProducts.filter(
-          (p) => (p.discount || 0) >= filters.discount
+          (p) => (p.discount || 0) >= filters.discount,
         );
       }
 
@@ -148,8 +149,17 @@ const ProductList = () => {
   };
 
   useEffect(() => {
+    if (selectedCategory) {
+      setFilters((prev) => ({
+        ...prev,
+        category: selectedCategory,
+      }));
+    }
+  }, [selectedCategory]);
+
+  useEffect(() => {
     loadProducts();
-  }, [page, sortBy, type]);
+  }, [page, sortBy, type, filters.category]);
 
   const applyFilters = () => {
     setPage(0);
@@ -280,7 +290,11 @@ const ProductList = () => {
             </div>
 
             {/* Products */}
-            <ProductGrid products={products} loading={loading} viewMode={viewMode} />
+            <ProductGrid
+              products={products}
+              loading={loading}
+              viewMode={viewMode}
+            />
 
             {/* Pagination */}
             {totalPages > 1 && (
