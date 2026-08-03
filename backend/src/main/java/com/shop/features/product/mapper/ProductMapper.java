@@ -60,6 +60,7 @@ public class ProductMapper {
 	                                    .id(image.getId())
 	                                    .color(image.getColor())
 	                                    .imageUrl(image.getImageUrl())
+	                                    .mainImage(image.getMainImage())
 	                                    .build())
 	                            .collect(Collectors.toList())
 	            )
