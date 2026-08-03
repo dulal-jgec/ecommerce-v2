@@ -22,7 +22,7 @@ const ProductInfo = ({ product }) => {
       className="space-y-5"
     >
       <span className="inline-block bg-emerald-50 text-emerald-700 text-sm font-medium px-4 py-1 rounded-full border border-emerald-200">
-        {product.category || "General"}
+        {product.categoryName || "General"}
       </span>
 
       <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">

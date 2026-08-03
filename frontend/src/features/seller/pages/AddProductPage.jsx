@@ -65,7 +65,7 @@ const AddProductPage = ({ isEdit = false, productId: editProductId }) => {
       setProductData({
         name: product.name || "",
         description: product.description || "",
-        categoryId: product.categoryId || product.category?.id || "",
+        categoryId: product.categoryId || product.categoryName?.id || "",
         price: product.price || "",
         originalPrice: product.originalPrice || "",
         stock: product.stock || "",

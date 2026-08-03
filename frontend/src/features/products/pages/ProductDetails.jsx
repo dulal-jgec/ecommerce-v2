@@ -141,7 +141,7 @@ const ProductDetails = () => {
           >
             <div className="flex items-center gap-3">
               <span className="bg-emerald-50 text-emerald-700 text-sm font-medium px-4 py-1.5 rounded-full border border-emerald-200">
-                {product.category || "General"}
+                {product.categoryName || "General"}
               </span>
               {product.isNew && (
                 <span className="bg-yellow-50 text-yellow-700 text-sm font-medium px-4 py-1.5 rounded-full border border-yellow-200 flex items-center gap-1">
@@ -368,7 +368,7 @@ const ProductDetails = () => {
                     Category
                   </span>
                   <span className="text-sm text-gray-800">
-                    {product.category || "General"}
+                    {product.categoryName || "General"}
                   </span>
                 </div>
                 <div className="flex py-2 border-b border-gray-100">
@@ -436,7 +436,7 @@ const ProductDetails = () => {
         {/* Related Products */}
         <div className="mt-12">
           <RelatedProducts
-            category={product.category}
+            category={product.categoryName}
             currentProductId={product.id}
           />
         </div>

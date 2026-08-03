@@ -116,7 +116,7 @@ const ProductsPage = () => {
   const filteredProducts = products.filter((product) => {
     const matchesSearch =
       product.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      product.category?.toLowerCase().includes(searchTerm.toLowerCase());
+      product.categoryName?.toLowerCase().includes(searchTerm.toLowerCase());
 
     const matchesTag = filterTag === "all" || product[filterTag] === true;
 
@@ -328,7 +328,7 @@ const ProductsPage = () => {
                     </div>
                   </td>
                   <td className="px-4 py-4 text-sm text-gray-500">
-                    {product.category || "N/A"}
+                    {product.categoryName || "N/A"}
                   </td>
                   <td className="px-4 py-4 font-semibold text-gray-800">
                     ₹{product.price?.toLocaleString() || 0}
