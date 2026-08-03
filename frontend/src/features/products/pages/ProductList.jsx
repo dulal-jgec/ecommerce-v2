@@ -24,6 +24,7 @@ import {
 const ProductList = () => {
   const [searchParams] = useSearchParams();
 
+  const type = searchParams.get("type");
   const selectedCategory = searchParams.get("category");
 
   const [filters, setFilters] = useState({
