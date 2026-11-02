@@ -1,8 +1,11 @@
 // src/features/home/sections/HeroCarousel.jsx
 import React, { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ServerCrash } from "lucide-react";
 import { getActiveBanners } from "../services/homeService";
 import { Link } from "react-router-dom";
+
+// ⚠️ EKHANE CHANGE KORO:
+const IS_BACKEND_DOWN = true;
 
 const HeroCarousel = () => {
   const [slides, setSlides] = useState([]);
@@ -10,11 +13,15 @@ const HeroCarousel = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (IS_BACKEND_DOWN) {
+      setLoading(false);
+      return; // Don't load from backend if down
+    }
     loadBanners();
   }, []);
 
   useEffect(() => {
-    if (slides.length === 0) return;
+    if (slides.length === 0 || IS_BACKEND_DOWN) return;
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % slides.length);
     }, 5000);
@@ -41,6 +48,20 @@ const HeroCarousel = () => {
     setCurrentIndex((prev) => (prev + 1) % slides.length);
   };
 
+  if (IS_BACKEND_DOWN) {
+    return (
+      <div className="h-[400px] md:h-[500px] flex items-center justify-center bg-gray-900 text-white">
+        <div className="text-center">
+          <ServerCrash className="w-12 h-12 text-yellow-500 mx-auto mb-4" />
+          <h2 className="text-2xl font-bold">Store is temporarily offline</h2>
+          <p className="mt-2 text-gray-400">
+            We are updating our systems. Back in 3-4 days!
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   if (loading) {
     return (
       <div className="h-[400px] md:h-[500px] flex items-center justify-center bg-gray-100">
@@ -64,12 +85,12 @@ const HeroCarousel = () => {
 
   return (
     <section className="relative overflow-hidden w-full mt-0 pt-0">
-      <div 
+      <div
         className="relative h-[400px] md:h-[500px] lg:h-[550px] w-full bg-cover bg-center bg-no-repeat"
-        style={{ 
+        style={{
           backgroundImage: `url(${currentSlide.imageUrl})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center center'
+          backgroundSize: "cover",
+          backgroundPosition: "center center",
         }}
       >
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
