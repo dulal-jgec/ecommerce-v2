@@ -1,60 +1,85 @@
-# 🛍️ ShopLy - Full Stack E-Commerce Platform
+# 🛍️ ShopLy — Full Stack E-Commerce Platform
 
-Built as a personal learning project to gain hands-on experience in designing and developing a scalable full-stack e-commerce platform using modern web technologies. This project is continuously evolving with new features, performance improvements, and UI enhancements.
+ShopLy is a full-stack e-commerce platform where customers can browse products, manage their shopping carts, place orders, and make payments. Sellers can manage their products and orders, while administrators have control over the entire platform.
 
-A modern full-stack e-commerce web application built with **React.js**, **Spring Boot**, and **MySQL**.
+Built using **React.js, Spring Boot, and MySQL**, the project focuses on understanding how a real-world e-commerce application works — from authentication and role-based access control to payment integration, order management, and cloud deployment.
 
-ShopLy provides a complete online shopping experience where customers can browse products, place orders, make secure payments, sellers can manage products and orders, and administrators can manage the entire platform through a dedicated dashboard.
+I built this project as a hands-on learning experience to strengthen my full-stack development skills and understand how frontend and backend systems work together.
 
-> 🚧 **Project Status:** This project is actively under development. New features, UI improvements, and optimizations are continuously being added.
-
----
-
-# 🚀 Live Demo
-
-### 🌐 Frontend
-https://ecommerce-v2-orpin.vercel.app
-
-### ⚙️ Backend API
-https://ecommerce-v2-backend-g92n.onrender.com
+**Live Demo:** https://ecommerce-v2-orpin.vercel.app  
+**Backend API:** https://ecommerce-v2-backend-g92n.onrender.com
 
 ---
 
-# ✨ Features
+## Why this project?
 
-## 👤 Customer
+Building an e-commerce application is not just about displaying products and implementing CRUD APIs.
 
-- User Registration & Login (JWT Authentication)
+A real shopping platform needs to handle different types of users, product management, shopping carts, order processing, payments, and access control.
+
+In ShopLy, I focused on implementing these core workflows:
+
+- Customers can browse products and complete purchases.
+- Sellers can manage their own products and orders.
+- Administrators can manage users, sellers, products, and orders.
+- JWT authentication protects private APIs.
+- Razorpay handles payment integration.
+- Cloudinary handles product image uploads.
+
+The goal was to understand the complete flow of an e-commerce application rather than building isolated features.
+
+---
+
+## User Roles
+
+| Role | Responsibilities |
+|---|---|
+| Customer | Browse products, manage cart, place orders, make payments, track orders |
+| Seller | Manage products, upload images, process orders, view analytics |
+| Admin | Manage customers, sellers, products, categories, banners, and orders |
+
+Access is controlled through backend authentication and role-based authorization.
+
+---
+
+## Features
+
+The application is divided into three major user experiences.
+
+### 👤 Customer
+
+- User Registration & Login
+- JWT Authentication
 - Browse Products
 - Product Search
 - Category Filtering
 - Product Details
-- Shopping Cart
+- Shopping Cart Management
 - Checkout
 - Address Management
 - Razorpay Payment Integration
 - Order Placement
 - Order History
 - Order Tracking
-- Cancel Order
+- Cancel Orders
 - Profile Management
-- Responsive UI
+- Responsive User Interface
 
-## 🛍 Seller
+### 🛍️ Seller
 
 - Seller Dashboard
-- Add Products
-- Edit Products
+- Add New Products
+- Edit Product Details
 - Delete Products
 - Upload Product Images
-- Manage Orders
+- Manage Customer Orders
 - Update Order Status
 - View Order Details
 - Analytics Overview
 
-## 👨‍💼 Admin
+### 👨‍💼 Admin
 
-- Dashboard
+- Admin Dashboard
 - User Management
 - Seller Management
 - Product Management
@@ -66,10 +91,96 @@ https://ecommerce-v2-backend-g92n.onrender.com
 
 ---
 
-# 🛠 Tech Stack
+## Architecture
+
+ShopLy follows a client-server architecture. The React frontend communicates with the Spring Boot backend through REST APIs.
+
+```mermaid
+flowchart TB
+    Browser["Customer / Seller / Admin"]
+    Frontend["React.js Frontend - Vercel"]
+
+    subgraph Backend["Spring Boot Backend - Render"]
+        API["REST API"]
+        Security["Spring Security + JWT"]
+        Controller["Controller Layer"]
+        Service["Service Layer"]
+        Repository["Repository Layer"]
+    end
+
+    DB[("MySQL - Railway")]
+    Cloud["Cloudinary - Image Storage"]
+    Payment["Razorpay - Payment Gateway"]
+
+    Browser --> Frontend
+    Frontend --> API
+    API --> Security
+    Security --> Controller
+    Controller --> Service
+    Service --> Repository
+    Repository --> DB
+
+    Service --> Cloud
+    Service --> Payment
+```
+
+### Application Flow
+
+1. Users interact with the React frontend.
+2. Axios sends HTTP requests to the Spring Boot REST APIs.
+3. Spring Security validates JWT authentication.
+4. Controllers receive requests and delegate business logic to services.
+5. Services communicate with repositories.
+6. Spring Data JPA and Hibernate handle database operations.
+7. External integrations handle image uploads and payments.
+
+---
+
+## Authentication & Authorization
+
+ShopLy uses JWT-based authentication with Spring Security.
+
+The application supports three roles:
+
+- `CUSTOMER`
+- `SELLER`
+- `ADMIN`
+
+Role-based access control ensures that users can access only the resources and operations permitted by their roles.
+
+For example:
+
+- Customers can manage their own shopping activities.
+- Sellers can manage their products and orders.
+- Admins can access platform-level management features.
+
+Authentication and authorization are enforced at the backend level rather than relying only on frontend restrictions.
+
+---
+
+## Important Modules
+
+The application is organized into independent functional modules.
+
+| Module | Responsibility |
+|---|---|
+| Authentication | Registration, login, and JWT authentication |
+| Product Management | Product creation, updates, and deletion |
+| Category Management | Product categorization |
+| Cart | Shopping cart operations |
+| Checkout | Checkout workflow |
+| Payments | Razorpay payment integration |
+| Orders | Order placement and management |
+| Reviews | Product review functionality |
+| Seller Dashboard | Seller operations and analytics |
+| Admin Dashboard | Platform administration |
+| Banner Management | Promotional banner management |
+
+---
+
+## Tech Stack
 
 ### Frontend
-
 - React.js
 - React Router DOM
 - Redux Toolkit
@@ -78,142 +189,193 @@ https://ecommerce-v2-backend-g92n.onrender.com
 - Lucide React
 
 ### Backend
-
 - Java
 - Spring Boot
 - Spring Security
 - JWT Authentication
 - Spring Data JPA
 - Hibernate
+- REST APIs
 
 ### Database
-
-- MySQL (Railway)
+- MySQL
 
 ### Cloud & Deployment
-
-- Vercel
-- Render
-- Railway
-- Cloudinary
+- Vercel — Frontend Hosting
+- Render — Backend Hosting
+- Railway — Database Hosting
+- Cloudinary — Image Storage
 
 ### Payment Gateway
-
 - Razorpay
 
 ---
 
-# 🔐 Authentication & Authorization
+## Key Technical Highlights
 
-- JWT Authentication
-- Role Based Access Control (RBAC)
-- Customer
-- Seller
-- Admin
+Some of the important concepts and technologies implemented in this project:
 
----
-
-# 📦 Modules
-
-- Authentication
-- Product Management
-- Category Management
-- Cart
-- Checkout
-- Payments
-- Orders
-- Reviews
-- Seller Dashboard
-- Admin Dashboard
-- Banner Management
+| Concept | Implementation |
+|---|---|
+| Full-Stack Architecture | React frontend integrated with Spring Boot backend |
+| RESTful APIs | API-based communication between frontend and backend |
+| Authentication | JWT-based authentication |
+| Authorization | Role-Based Access Control |
+| Database Integration | MySQL with Spring Data JPA and Hibernate |
+| State Management | Redux Toolkit |
+| API Communication | Axios |
+| Image Management | Cloudinary integration |
+| Payment Processing | Razorpay integration |
+| Deployment | Vercel, Render, and Railway |
+| Responsive Design | Tailwind CSS |
 
 ---
 
-# 🌟 Highlights
+## Deployment
 
-- Full Stack Architecture
-- RESTful APIs
-- Secure Authentication
-- Role Based Authorization
-- Responsive UI
-- Reusable Components
-- Clean Folder Structure
-- Cloud Image Upload
-- Payment Gateway Integration
+The application is deployed using cloud platforms.
 
----
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | Railway |
+| Image Storage | Cloudinary |
+| Payment Gateway | Razorpay |
 
-# 🚧 Upcoming Improvements
+**Live Application:**  
+https://ecommerce-v2-orpin.vercel.app
 
-Some features are currently being planned and will be implemented in future updates.
-
-- Wishlist
-- Coupons & Discounts
-- Product Recommendations
-- Email Notifications
-- Better Analytics Dashboard
-- Notification System
-- Performance Optimization
-- More UI Animations
-- Better Mobile Experience
-- Unit & Integration Testing
-- More security imp
+**Backend API:**  
+https://ecommerce-v2-backend-g92n.onrender.com
 
 ---
 
-# 💻 Run Locally
+## Run Locally
 
-## Frontend
+### Requirements
+
+- Java
+- Maven
+- Node.js
+- MySQL
+- npm
+
+### 1. Clone the Repository
 
 ```bash
-npm install
-npm run dev
+git clone YOUR_REPOSITORY_URL
+cd ShopLy
 ```
 
-## Backend
+### 2. Start the Backend
+
+Configure your database and required environment variables.
 
 ```bash
 mvn clean install
 mvn spring-boot:run
 ```
 
----
+### 3. Start the Frontend
 
-# 🔑 Environment Variables
+Open another terminal.
 
-Backend requires the following environment variables:
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-```env
-SPRING_DATASOURCE_URL
-SPRING_DATASOURCE_USERNAME
-SPRING_DATASOURCE_PASSWORD
+Open your browser:
 
-JWT_SECRET
-
-RAZORPAY_KEY_ID
-RAZORPAY_KEY_SECRET
-
-CLOUDINARY_CLOUD_NAME
-CLOUDINARY_API_KEY
-CLOUDINARY_API_SECRET
+```text
+http://localhost:5173
 ```
 
 ---
 
-# 📈 Project Status
+## Environment Variables
 
-This project is actively being developed as a learning project. New features, code refactoring, performance improvements, and UI enhancements are continuously being added.
+The backend requires the following environment variables:
+
+```env
+SPRING_DATASOURCE_URL=
+SPRING_DATASOURCE_USERNAME=
+SPRING_DATASOURCE_PASSWORD=
+
+JWT_SECRET=
+
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+```
+
+Never commit actual credentials, API keys, or secrets to GitHub.
 
 ---
 
-# 👨‍💻 Author
+## What I Am Working On
+
+ShopLy is an actively evolving learning project. I am continuously improving its functionality, code quality, and user experience.
+
+### Planned Improvements
+
+- Wishlist Functionality
+- Coupons & Discounts
+- Product Recommendations
+- Email Notifications
+- Advanced Analytics Dashboard
+- Notification System
+- Performance Optimization
+- Improved Mobile Experience
+- UI Animations
+- Unit & Integration Testing
+- Additional Security Improvements
+
+---
+
+## What I Learned
+
+Working on ShopLy helped me understand how different parts of a full-stack application work together.
+
+Some of the key areas I explored:
+
+- Building REST APIs using Spring Boot.
+- Implementing JWT authentication with Spring Security.
+- Managing different user roles.
+- Integrating React with Spring Boot.
+- Managing application state using Redux Toolkit.
+- Working with relational databases using Spring Data JPA.
+- Integrating third-party services like Razorpay and Cloudinary.
+- Deploying frontend and backend applications independently.
+
+This project is part of my continuous learning journey as a Java and Full-Stack Developer.
+
+---
+
+## Project Status
+
+🚧 **Actively Under Development**
+
+New features, refactoring, performance improvements, and UI enhancements are being added continuously.
+
+---
+
+## Author
 
 **SK Dulal Islam**
 
-B.Tech in Information Technology
-
+Java / Full-Stack Developer  
+B.Tech in Information Technology (2027)  
 Jalpaiguri Government Engineering College
+
+- **GitHub:** https://github.com/dulal-jgec
+- **LinkedIn:** https://www.linkedin.com/in/sk-dulal-islam-4b02542b2
 
 ---
 
-⭐ If you like this project, feel free to give it a star.
+⭐ If you find this project interesting, consider giving it a star!
