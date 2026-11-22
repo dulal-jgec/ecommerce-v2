@@ -1,4 +1,4 @@
-# 🛍️ ShopLy — Full Stack E-Commerce Platform
+# 🛍️ ShopLy — Full Stack E-Commerce Platform.
 
 ShopLy is a full-stack e-commerce platform where customers can browse products, manage their shopping carts, place orders, and make payments. Sellers can manage their products and orders, while administrators have control over the entire platform.
 
